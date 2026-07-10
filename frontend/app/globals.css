@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fef3c7;
+  --foreground: #1a1a1a;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+main {
+  background: transparent;
+}
+
+@layer components {
+  /* Shared page background applied once on the root body in app/layout.tsx. */
+  .hero-bg {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: #FAEDCD;
+    background-image:
+      radial-gradient(
+        circle at 8% 18%,
+        rgba(212, 117, 90, 0.22) 0%,
+        rgba(212, 117, 90, 0.08) 25%,
+        rgba(212, 117, 90, 0) 60%
+      ),
+      radial-gradient(
+        circle at 92% 55%,
+        rgba(16, 185, 129, 0.18) 0%,
+        rgba(16, 185, 129, 0.08) 28%,
+        rgba(16, 185, 129, 0) 62%
+      ),
+      radial-gradient(
+        ellipse at 50% -10%,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.22) 24%,
+        rgba(255, 255, 255, 0) 58%
+      );
+  }
+
+  .floating-card {
+    animation: floatY 3.2s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes floatY {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
